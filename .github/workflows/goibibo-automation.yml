@@ -1,0 +1,75 @@
+name: Goibibo Automation CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'TestNG suite to run (smoke, regression, parallel)'
+        required: true
+        default: 'smoke'
+      browser:
+        description: 'Browser (chrome, firefox, edge)'
+        required: true
+        default: 'chrome'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Cache Maven dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('**/pom.xml') }}
+          restore-keys: ${{ runner.os }}-m2
+
+      - name: Run tests
+        run: |
+          SUITE=${{ github.event.inputs.suite || 'smoke' }}
+          BROWSER=${{ github.event.inputs.browser || 'chrome' }}
+          mvn clean test -P $SUITE -Dbrowser=$BROWSER -Dheadless=true
+
+      - name: Upload Allure results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: allure-results
+          path: target/allure-results
+
+      - name: Upload screenshots and logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-outputs
+          path: |
+            reports/screenshots
+            logs/automation.log
+
+      - name: Generate Allure report
+        uses: simple-elf/allure-report-action@master
+        if: always()
+        with:
+          allure_results: target/allure-results
+          allure_history: allure-history
+
+      - name: Deploy Allure report to GitHub Pages
+        if: always()
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history

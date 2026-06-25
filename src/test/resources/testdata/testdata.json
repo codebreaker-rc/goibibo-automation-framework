@@ -1,0 +1,25 @@
+{
+  "homepage": {
+    "expectedTitleKeyword": "Goibibo"
+  },
+  "oneWayFlight": {
+    "source": "Delhi",
+    "destination": "Mumbai",
+    "daysFromToday": 7,
+    "airline": "IndiGo"
+  },
+  "roundTripFlight": {
+    "source": "Bengaluru",
+    "destination": "Chennai",
+    "departureDaysFromToday": 10,
+    "returnDaysFromToday": 15,
+    "airline": "IndiGo"
+  },
+  "invalidLogin": {
+    "mobileNumber": "0000000000",
+    "expectedError": "valid"
+  },
+  "popupHandling": {
+    "expectedKeywords": ["Flights", "Hotels", "Trains"]
+  }
+}

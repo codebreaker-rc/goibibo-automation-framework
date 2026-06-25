@@ -1,0 +1,43 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.classpath
+.project
+.settings/
+.factorypath
+.vscode/
+
+# Build
+/target/
+build/
+out/
+
+# Logs
+logs/
+*.log
+
+# Reports
+/reports/
+allure-results/
+allure-report/
+allure-history/
+
+# Screenshots
+reports/screenshots/*.png
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test generated
+*.tmp
+*.temp
+test-output/
+
+# Maven
+.mvn/
+
+# Environment
+.env

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Goibibo-Regression-Suite" verbose="1">
+    <parameter name="browser" value="chrome"/>
+    <parameter name="gridHubUrl" value=""/>
+    <listeners>
+        <listener class-name="com.goibibo.framework.listeners.TestListener"/>
+    </listeners>
+    <test name="Regression-Tests">
+        <classes>
+            <class name="com.goibibo.framework.tests.HomePageTest"/>
+            <class name="com.goibibo.framework.tests.FlightSearchTest"/>
+            <class name="com.goibibo.framework.tests.FlightFilterTest"/>
+            <class name="com.goibibo.framework.tests.LoginTest"/>
+            <class name="com.goibibo.framework.tests.PopupOverlayTest"/>
+        </classes>
+    </test>
+</suite>
