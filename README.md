@@ -1,5 +1,7 @@
 # Goibibo Automation Framework
 
+[![Goibibo Automation CI](https://github.com/codebreaker-rc/goibibo-automation-framework/actions/workflows/goibibo-automation.yml/badge.svg)](https://github.com/codebreaker-rc/goibibo-automation-framework/actions/workflows/goibibo-automation.yml)
+
 Enterprise Java Selenium TestNG Maven automation framework for [https://goibibo.com](https://goibibo.com) using Page Object Model, ThreadLocal WebDriver, WebDriverManager, Log4j2, Allure, ExtentReports, TestNG listeners, retry analyzer, and Selenium Grid support.
 
 ## Scope
