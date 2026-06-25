@@ -1,0 +1,122 @@
+name: Goibibo Automation Pipeline
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'TestNG suite to run (smoke, regression, parallel)'
+        required: true
+        default: 'smoke'
+      browser:
+        description: 'Browser (chrome, firefox, edge)'
+        required: true
+        default: 'chrome'
+
+jobs:
+  build:
+    name: Build and Compile
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Compile source and tests
+        run: mvn clean test-compile -q
+
+  smoke-test:
+    name: Smoke Test
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run smoke suite
+        run: mvn clean test -P smoke -Dbrowser=chrome -Dheadless=true
+
+      - name: Upload smoke artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-results
+          path: |
+            target/allure-results
+            reports/screenshots
+            logs/automation.log
+            target/surefire-reports
+
+  regression-test:
+    name: Regression Test
+    needs: smoke-test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run regression suite
+        run: mvn clean test -P regression -Dbrowser=chrome -Dheadless=true
+
+      - name: Upload regression artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-results
+          path: |
+            target/allure-results
+            reports/screenshots
+            logs/automation.log
+            target/surefire-reports
+
+  report:
+    name: Generate Allure Report
+    needs: [smoke-test, regression-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: '*-results'
+
+      - name: Generate Allure report
+        uses: simple-elf/allure-report-action@master
+        with:
+          allure_results: artifacts
+          allure_history: allure-history
+
+      - name: Deploy Allure report to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: allure-history
