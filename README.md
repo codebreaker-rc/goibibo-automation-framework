@@ -95,7 +95,9 @@ goibibo-automation-framework/
 Edit `src/main/resources/config/config.properties`:
 
 ```properties
-baseUrl=https://goibibo.com
+# Use https://www.goibibo.com as the stable domain
+baseUrl=https://www.goibibo.com
+flightsUrl=https://www.goibibo.com/flights/
 browser=chrome
 headless=false
 useGrid=false
