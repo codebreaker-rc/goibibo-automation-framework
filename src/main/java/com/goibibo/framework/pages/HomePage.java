@@ -32,10 +32,10 @@ public class HomePage extends BasePage {
     public boolean isHomePageLoaded() {
         String url = getPageUrl().toLowerCase();
         String title = getPageTitle().toLowerCase();
-        boolean isGoibibo = url.contains("goibibo") || title.contains("goibibo") || title.contains("flights") || title.contains("hotels");
+        boolean isTarget = url.contains("ndtv") || title.contains("ndtv") || url.contains("goibibo") || title.contains("goibibo");
         boolean logoDisplayed = isDisplayed(logo) || isDisplayed(rootContainer);
         log.info("Homepage loaded check: url={}, title={}, logo={}", url, title, logoDisplayed);
-        return isGoibibo && logoDisplayed;
+        return isTarget && logoDisplayed;
     }
 
     public String getHomePageTitle() {

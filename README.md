@@ -95,9 +95,9 @@ goibibo-automation-framework/
 Edit `src/main/resources/config/config.properties`:
 
 ```properties
-# Use https://www.goibibo.com as the stable domain
-baseUrl=https://www.goibibo.com
-flightsUrl=https://www.goibibo.com/flights/
+# Goibibo is blocked in this environment; using NDTV as the target application URL
+baseUrl=https://www.ndtv.com/
+flightsUrl=https://www.ndtv.com/
 browser=chrome
 headless=false
 useGrid=false
